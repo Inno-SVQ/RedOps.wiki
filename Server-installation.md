@@ -99,14 +99,26 @@ php artisan migrate
 
 ```
 server {
-        root /var/www/RedOps/public/server/;
-        server_name redops.me; # HERE YOUR DOMAIN
+        root /var/www/RedOps/server/public;
+        server_name domain.com; # HERE YOUR DOMAIN OR IP
 
         add_header X-Frame-Options "SAMEORIGIN";
         add_header X-XSS-Protection "1; mode=block";
         add_header X-Content-Type-Options "nosniff";
 
-        location /app/PUSHER_APP_KEY { # Replace PUSHER_APP_KEY with your string you put in step 6. In the example would be abcdefghijklm
+        location / {
+                try_files $uri $uri/ /index.php?$query_string;
+        }
+        location ~ /\.ht {
+                deny all;
+        }
+        location ~ \.php$ {
+                fastcgi_pass unix:/var/run/php/php7.x-fpm.sock; # REPLACE x with your PHP-ext version, see step 1
+                fastcgi_index index.php;
+                fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+                include fastcgi_params;
+        }
+        location /app/abcdefghijklm { # Replace PUSHER_APP_KEY with your string you put in step 6. In the example would be abcdefghijklm
                 proxy_pass             http://127.0.0.1:6001;
                 proxy_set_header Host  $host;
                 proxy_read_timeout     60;
@@ -117,16 +129,6 @@ server {
                 proxy_set_header Connection 'upgrade';
                 proxy_set_header Host $host;
                 proxy_cache_bypass $http_upgrade;
-        }
-        location / {
-                try_files $uri $uri/ /index.php?$query_string;
-        }
-        location ~ /\.ht {
-                deny all;
-        }
-        location ~ \.php$ {
-                include snippets/fastcgi-php.conf;
-                fastcgi_pass unix:/run/php/php7.x-fpm.sock; # REPLACE x with your PHP-ext version, see step 1
         }
         location ~ /\.ht {
                 deny all;
