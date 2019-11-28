@@ -100,6 +100,8 @@ php artisan migrate
 ```
 server {
         root /var/www/RedOps/server/public;
+        index index.php index.html index.htm;
+
         server_name domain.com; # HERE YOUR DOMAIN OR IP
 
         add_header X-Frame-Options "SAMEORIGIN";
