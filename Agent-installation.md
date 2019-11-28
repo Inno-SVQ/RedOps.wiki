@@ -8,7 +8,7 @@ The RedOps agent is made in Python 3. Currently it uses supervisor as a daemon, 
 ```ln -s RedOps/agent /opt/RedOpsAgent```
 
 3. Install supervisor, nginx, python3 and python3-pip
-```apt install supervisor nginx python3 python3-pip python3-dateutil```
+```apt install supervisor nginx python3 python3-pip python3-dateutil tor```
 
 4. Edit file .agent_config.
 
@@ -79,7 +79,7 @@ service nginx restart
 
 # Troubleshooting
 
-Sometimes after install the agent does not start and supervisorctl gives the following error when starting.
+1. Sometimes after install the agent does not start and supervisorctl gives the following error when starting.
 ```
 root@hackathon:/opt/RedOpsAgent# supervisorctl start agent
 agent: ERROR (no such process)
@@ -88,6 +88,8 @@ It usually fixes reloading supervisor
 ```
 supervisorctl reload
 ```
+2. LeakedCredentialsModule does not work
+Check if Tor is running!
 
 
 
