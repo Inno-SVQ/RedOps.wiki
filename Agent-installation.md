@@ -40,6 +40,34 @@ supervisorctl stop agent -> Stops the agent
 /opt/RedOpsAgent/logs/stderr_agent.log -> Errors and general logs go there by default.
 /opt/RedOpsAgent/logs/stdout_agent.log -> Gunicorn doesn't use it but is left for debugging purposes.
 ```
+9. Configure Nginx to run the webpage. Inside /etc/nginx/sites-available you need to write a config file to enable access to the agent. Take care with the comments in the next example:
+```
+server {
+	listen 80;
+	listen [::]:80;
+
+	server_name example.com; # Domain of agent
+
+        location / {
+                # First attempt to serve request as file, then
+                # as directory, then fall back to displaying a 404.
+                # There are no static files, redirect to app
+                try_files $uri @proxy_to_app;
+        }
+
+	keepalive_timeout 5;
+
+	location @proxy_to_app {
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header Host $http_host;
+		proxy_redirect off;
+		proxy_pass http://127.0.0.1:8500;
+	}
+
+}
+
+```
+
 
 # Troubleshooting
 
