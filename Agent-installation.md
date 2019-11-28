@@ -53,6 +53,7 @@ server {
                 # as directory, then fall back to displaying a 404.
                 # There are no static files, redirect to app
                 try_files $uri @proxy_to_app;
+                return 404; # Return 404 if file not found
         }
 
 	keepalive_timeout 5;
