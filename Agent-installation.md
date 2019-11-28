@@ -7,7 +7,10 @@ The RedOps agent is made in Python 3. Currently it uses supervisor as a daemon, 
 2. Then create a symlink to the agent folder. Supervisor needs it to find the agent. 
 ```ln -s RedOps/agent /opt/RedOpsAgent```
 
-3. Edit file .agent_config.
+3. Install supervisor, nginx, python3 and python3-pip
+```apt install supervisor nginx python3 python3-pip```
+
+4. Edit file .agent_config.
 
 ```
 MASTER_DOMAIN -> domain/IP of the RedOps master server
@@ -16,11 +19,8 @@ DISABLE_MASTER_SERVER -> Don't send results to master server
 LOG_WHOLE_PETITIONS -> Log all traffic between master and agent
 ```
 
-4. Install Python modules
+5. Install Python modules
 ```pip3 install -r requirements```
-
-5. Install supervisor
-```apt install supervisor```
 
 6. Copy supervisor conf
 ```
@@ -67,6 +67,13 @@ server {
 }
 
 ```
+10. Finally create a symlink to enable the site and restart nginx
+```
+ln -s /etc/nginx/sites-available/<agent_config_file> /etc/nginx/sites-enabled/agent.redops
+
+service nginx restart
+```
+
 
 
 # Troubleshooting
