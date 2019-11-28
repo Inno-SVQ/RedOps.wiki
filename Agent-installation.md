@@ -1,0 +1,58 @@
+# Agent Installation
+
+The RedOps agent is made in Python 3. Currently it uses supervisor as a daemon, so only Linux support for now.
+
+1. First of all, clone the repository
+```git clone https://github.com/Inno-SVQ/RedOps```
+2. Then create a symlink to the agent folder. Supervisor needs it to find the agent. 
+```ln -s RedOps/agent /opt/RedOpsAgent```
+
+3. Edit file .agent_config.
+
+```
+MASTER_DOMAIN -> domain/IP of the RedOps master server
+ONE_THREAD -> Enable/Disable multiprocess in agent
+DISABLE_MASTER_SERVER -> Don't send results to master server
+LOG_WHOLE_PETITIONS -> Log all traffic between master and agent
+```
+
+4. Install Python modules
+```pip3 install -r requirements```
+
+5. Install supervisor
+```apt install supervisor```
+
+6. Copy supervisor conf
+```
+cp agent/conf/redops_agent.conf /etc/supervisor/conf.d/
+```
+
+7. Reread supervisor conf files
+```
+supervisorctl reread
+```
+8. Now the agent is running. Some useful commands and files
+```
+supervisorctl agent status -> Show agent status
+supervisorctl start agent -> Starts the agent
+supervisorctl stop agent -> Stops the agent
+
+/opt/RedOpsAgent/logs/stderr_agent.log -> Errors and general logs go there by default.
+/opt/RedOpsAgent/logs/stdout_agent.log -> Gunicorn doesn't use it but is left for debugging purposes.
+```
+
+# Troubleshooting
+
+Sometimes after install the agent does not start and supervisorctl gives the following error when starting.
+```
+root@hackathon:/opt/RedOpsAgent# supervisorctl start agent
+agent: ERROR (no such process)
+```
+It usually fixes reloading supervisor
+```
+supervisorctl reload
+```
+
+
+
+
