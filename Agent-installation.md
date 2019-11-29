@@ -27,30 +27,30 @@ SHODAN_APIKEY -> Shodan API key for use in SearchServicesShodan (https://www.sho
 ```pip3 install -r requirements```
 
 6. Clone the heimdall repo and install de module. It is needed for website screenshotting.
-```
-git clone https://github.com/DistilledLtd/heimdall && cd heimdall && python3 setup.py install
+```sh
+$ git clone https://github.com/DistilledLtd/heimdall && cd heimdall && python3 setup.py install
 ```
 
 7. Copy supervisor conf
-```
-cp agent/conf/redops_agent.conf /etc/supervisor/conf.d/
+```sh
+$ cp agent/conf/redops_agent.conf /etc/supervisor/conf.d/
 ```
 
 8. Reread supervisor conf files
-```
-supervisorctl reread
+```sh
+$ supervisorctl reread
 ```
 9. Now the agent is running. Some useful commands and files
-```
-supervisorctl agent status -> Show agent status
-supervisorctl start agent -> Starts the agent
-supervisorctl stop agent -> Stops the agent
+```sh
+$ supervisorctl agent status # -> Show agent status
+$ supervisorctl start agent # -> Starts the agent
+$ supervisorctl stop agent # -> Stops the agent
 
-/opt/RedOpsAgent/logs/stderr_agent.log -> Errors and general logs go there by default.
-/opt/RedOpsAgent/logs/stdout_agent.log -> Gunicorn doesn't use it but is left for debugging purposes.
+$ /opt/RedOpsAgent/logs/stderr_agent.log # -> Errors and general logs go there by default.
+$ /opt/RedOpsAgent/logs/stdout_agent.log # -> Gunicorn doesn't use it but is left for debugging purposes.
 ```
 10. Configure Nginx to run the webpage. Inside /etc/nginx/sites-available you need to write a config file to enable access to the agent. Take care with the comments in the next example:
-```
+```sh
 server {
 	listen 80;
 	listen [::]:80;
@@ -78,15 +78,14 @@ server {
 
 ```
 11. Finally create a symlink to enable the site and restart nginx
-```
-ln -s /etc/nginx/sites-available/<agent_config_file> /etc/nginx/sites-enabled/agent.redops
-
-service nginx restart
+```sh
+$ ln -s /etc/nginx/sites-available/<agent_config_file> /etc/nginx/sites-enabled/agent.redops
+$ service nginx restart
 ```
 
 12. (Optional) To enable SYN scans as an unprivileged user run the following command (THIS CAN BE DANGEROUS!) If not set remove the enviromental variable NMAP_PRIVILEGED on the supervisor configuration.
-```
-sudo setcap cap_net_raw,cap_net_admin,cap_net_bind_service+eip /usr/bin/nmap
+```sh
+$ sudo setcap cap_net_raw,cap_net_admin,cap_net_bind_service+eip /usr/bin/nmap
 ```
 
 
@@ -94,13 +93,13 @@ sudo setcap cap_net_raw,cap_net_admin,cap_net_bind_service+eip /usr/bin/nmap
 # Troubleshooting
 
 1. Sometimes after install the agent does not start and supervisorctl gives the following error when starting.
-```
+```sh
 root@hackathon:/opt/RedOpsAgent# supervisorctl start agent
 agent: ERROR (no such process)
 ```
 It usually fixes reloading supervisor
-```
-supervisorctl reload
+```sh
+$ supervisorctl reload
 ```
 2. LeakedCredentialsModule does not work
 
