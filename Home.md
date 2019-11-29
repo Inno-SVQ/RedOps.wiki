@@ -1,6 +1,6 @@
-Welcome to the RedOps wiki!
+# Welcome to the RedOps wiki!
 
-Index:
+**Index:**
 
 - [Linux + Nginx Installation][LN]
 - [Agent Installation][AI]
