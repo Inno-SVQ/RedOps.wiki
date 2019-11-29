@@ -11,25 +11,25 @@ RedOps server is made in Laravel 5.8, so it is multiplatform. You can install it
 
 2. When you have all of these dependencies installed you need to create a SQL user and database:
 
-```
-CREATE DATABASE redops;
-CREATE USER 'redops'@'localhost' IDENTIFIED BY 'db_password';
-GRANT ALL PRIVILEGES ON redops.* TO 'redops'@'localhost';
+```sh
+$ CREATE DATABASE redops;
+$ CREATE USER 'redops'@'localhost' IDENTIFIED BY 'db_password';
+$ GRANT ALL PRIVILEGES ON redops.* TO 'redops'@'localhost';
 ```
 
 3. Then clone the project:
 
-```
-cd /var/www
-git clone https://github.com/Inno-SVQ/RedOps.git
-cd RedOps
+```sh
+$ cd /var/www
+$ git clone https://github.com/Inno-SVQ/RedOps.git
+$ cd RedOps
 ```
 
 4. Create the .env file. You can copy the .env.example added in the repository:
-```
-cd server
-mv .env.example .env
-vim (nano or whatever) .env
+```sh
+$ cd server
+$ mv .env.example .env
+$ vim (nano or whatever) .env
 ```
 
 6. And then edit the details with your credentials:
@@ -44,7 +44,7 @@ vim (nano or whatever) .env
 - PUSHER_APP_SECRET: Whatever (Not used, only is used the library but not the Pusher service)
 - PUSHER_APP_CLUSTER: Whatever (Not used, only is used the library but not the Pusher service) Use mt1 for example.
 - APP_KEY: Ignore, in the next step will be replaced
-```
+```sh
 APP_ENV=local
 APP_DEBUG=true
 APP_KEY=base64:XXXXXXXXXXXX
@@ -85,19 +85,19 @@ MIX_PUSHER_APP_CLUSTER="${PUSHER_APP_CLUSTER}"
 ```
 
 7. Install the PHP and Laravel dependencies:
-```
+```sh
 composer install
 ```
 
 8. Generate the key and create the tables on database
-```
+```sh
 php artisan key:generate
 php artisan migrate
 ```
 
 9. Configure Nginx to run the webpage. Inside `/etc/nginx/sites-enabled` you need to write a config file to enable the site. For example you can name it with the name of your domain. Please, take care with the comments in the next example:
 
-```
+```sh
 server {
         root /var/www/RedOps/server/public;
         index index.php index.html index.htm;
