@@ -8,7 +8,7 @@ The RedOps agent is made in Python 3. Currently it uses supervisor as a daemon, 
 ```ln -s RedOps/agent /opt/RedOpsAgent```
 
 3. Install supervisor, nginx, python3 and python3-pip
-```apt install supervisor nginx python3 python3-pip python3-dateutil tor libcurl4-openssl-dev libssl-dev nmap```
+```apt install supervisor nginx python3 python3-pip python3-dateutil tor libcurl4-openssl-dev libssl-dev nmap libcap2-bin```
 
 4. Edit file .agent_config.
 
@@ -73,6 +73,11 @@ server {
 ln -s /etc/nginx/sites-available/<agent_config_file> /etc/nginx/sites-enabled/agent.redops
 
 service nginx restart
+```
+
+11. (Optional) To enable SYN scans as an unprivileged user run the following command (THIS CAN BE DANGEROUS!) If not set remove the enviromental variable NMAP_PRIVILEGED on the supervisor configuration.
+```
+sudo setcap cap_net_raw,cap_net_admin,cap_net_bind_service+eip /usr/bin/nmap
 ```
 
 
