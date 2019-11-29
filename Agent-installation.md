@@ -95,7 +95,7 @@ supervisorctl reload
 ```
 2. LeakedCredentialsModule does not work
 
-Check if Tor is running!
+Check if Tor is running or the site if down! You can also check agent logs for possible exceptions
 
 
 
