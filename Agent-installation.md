@@ -17,6 +17,10 @@ MASTER_DOMAIN -> domain/IP of the RedOps master server
 ONE_THREAD -> Enable/Disable multiprocess in agent
 DISABLE_MASTER_SERVER -> Don't send results to master server
 LOG_WHOLE_PETITIONS -> Log all traffic between master and agent
+ROOT -> Enable disable ROOT detection (Checks if process is running as root)
+WORDLISTS_PATH -> Directory with wordlists for bruteforcing
+SECURITYTRAILS_APIKEY -> SecurityTrails API key for use in SearchSubdomainsModule (https://securitytrails.com/)
+SHODAN_APIKEY -> Shodan API key for use in SearchServicesShodan (https://www.shodan.io)
 ```
 
 5. Install Python modules
