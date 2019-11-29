@@ -8,7 +8,7 @@ The RedOps agent is made in Python 3. Currently it uses supervisor as a daemon, 
 ```ln -s RedOps/agent /opt/RedOpsAgent```
 
 3. Install supervisor, nginx, python3 and python3-pip
-```apt install supervisor nginx python3 python3-pip python3-dateutil tor libcurl4-openssl-dev libssl-dev```
+```apt install supervisor nginx python3 python3-pip python3-dateutil tor libcurl4-openssl-dev libssl-dev nmap```
 
 4. Edit file .agent_config.
 
