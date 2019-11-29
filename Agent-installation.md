@@ -26,16 +26,21 @@ SHODAN_APIKEY -> Shodan API key for use in SearchServicesShodan (https://www.sho
 5. Install Python modules
 ```pip3 install -r requirements```
 
-6. Copy supervisor conf
+6. Clone the heimdall repo and install de module. It is needed for website screenshotting.
+```
+git clone https://github.com/DistilledLtd/heimdall && cd heimdall && python3 setup.py install
+```
+
+7. Copy supervisor conf
 ```
 cp agent/conf/redops_agent.conf /etc/supervisor/conf.d/
 ```
 
-7. Reread supervisor conf files
+8. Reread supervisor conf files
 ```
 supervisorctl reread
 ```
-8. Now the agent is running. Some useful commands and files
+9. Now the agent is running. Some useful commands and files
 ```
 supervisorctl agent status -> Show agent status
 supervisorctl start agent -> Starts the agent
@@ -44,7 +49,7 @@ supervisorctl stop agent -> Stops the agent
 /opt/RedOpsAgent/logs/stderr_agent.log -> Errors and general logs go there by default.
 /opt/RedOpsAgent/logs/stdout_agent.log -> Gunicorn doesn't use it but is left for debugging purposes.
 ```
-9. Configure Nginx to run the webpage. Inside /etc/nginx/sites-available you need to write a config file to enable access to the agent. Take care with the comments in the next example:
+10. Configure Nginx to run the webpage. Inside /etc/nginx/sites-available you need to write a config file to enable access to the agent. Take care with the comments in the next example:
 ```
 server {
 	listen 80;
@@ -72,14 +77,14 @@ server {
 }
 
 ```
-10. Finally create a symlink to enable the site and restart nginx
+11. Finally create a symlink to enable the site and restart nginx
 ```
 ln -s /etc/nginx/sites-available/<agent_config_file> /etc/nginx/sites-enabled/agent.redops
 
 service nginx restart
 ```
 
-11. (Optional) To enable SYN scans as an unprivileged user run the following command (THIS CAN BE DANGEROUS!) If not set remove the enviromental variable NMAP_PRIVILEGED on the supervisor configuration.
+12. (Optional) To enable SYN scans as an unprivileged user run the following command (THIS CAN BE DANGEROUS!) If not set remove the enviromental variable NMAP_PRIVILEGED on the supervisor configuration.
 ```
 sudo setcap cap_net_raw,cap_net_admin,cap_net_bind_service+eip /usr/bin/nmap
 ```
